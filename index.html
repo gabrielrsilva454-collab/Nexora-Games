@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Nexora Games</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="wrap">
+
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-mark">N</div>
+                <div>
+                    <h1>Nexora Games</h1>
+                    <p>sua biblioteca de jogos</p>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="openAddBtn">+ Adicionar jogo</button>
+        </div>
+
+        <div class="stats" id="statsRow"></div>
+
+        <div class="filters">
+            <input type="text" class="search-input" id="searchInput" placeholder="Buscar por título ou plataforma...">
+            <select class="filter-select" id="statusFilter">
+                <option value="todos">Todos os status</option>
+                <option value="jogando">Jogando</option>
+                <option value="zerado">Zerado</option>
+                <option value="abandonado">Abandonado</option>
+                <option value="fila">Fila</option>
+            </select>
+            <select class="filter-select" id="sortSelect">
+                <option value="recent">Mais recentes</option>
+                <option value="title">Título A-Z</option>
+                <option value="hours">Mais horas jogadas</option>
+            </select>
+            <div class="chip" id="favChip">★ Favoritos</div>
+        </div>
+
+        <div id="gridContainer"></div>
+    </div>
+
+    <!-- Modal -->
+    <div class="overlay" id="overlay">
+        <div class="modal">
+            <h2 id="modalTitle">Adicionar jogo</h2>
+            <div class="field">
+                <label>Título</label>
+                <div class="title-row">
+                    <input type="text" id="f-title" placeholder="Ex: Hollow Knight">
+                    <button type="button" class="btn" id="searchCoverBtn">Buscar capa</button>
+                </div>
+                <div class="err" id="err-title">Digite o título do jogo.</div>
+                <div class="cover-results" id="coverResults"></div>
+                <div class="cover-preview" id="coverPreview"></div>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label>Plataforma</label>
+                    <input type="text" id="f-platform" placeholder="PC, PS5, Switch...">
+                </div>
+                <div class="field">
+                    <label>Status</label>
+                    <select id="f-status">
+                        <option value="fila">Fila</option>
+                        <option value="jogando">Jogando</option>
+                        <option value="zerado">Zerado</option>
+                        <option value="abandonado">Abandonado</option>
+                    </select>
+                </div>
+            </div>
+            <div class="field">
+                <label>Horas jogadas</label>
+                <input type="number" id="f-hours" min="0" step="0.5" placeholder="0">
+            </div>
+            <div class="field">
+                <label>Notas pessoais</label>
+                <textarea id="f-note" rows="3" placeholder="O que você achou, onde parou..."></textarea>
+            </div>
+            <label class="fav-toggle">
+                <input type="checkbox" id="f-fav"> Marcar como favorito
+            </label>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="cancelBtn">Cancelar</button>
+                <div style="display:flex;gap:8px;">
+                    <button class="btn" id="deleteBtn"
+                        style="display:none;color:var(--coral);border-color:var(--coral-dim);">Excluir</button>
+                    <button class="btn btn-primary" id="saveBtn">Salvar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="state.js"></script>
+    <script src="storage.js"></script>
+    <script src="stats.js"></script>
+    <script src="covers.js"></script>
+    <script src="library.js"></script>
+    <script src="modal.js"></script>
+    <script src="events.js"></script>
+</body>
+
+</html>
